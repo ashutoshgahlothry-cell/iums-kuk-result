@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result Report - KUK IUMS</title>
+    <style>
+        /* Reset & Basics */
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+            font-size: 13px;
+        }
+        a { text-decoration: none; color: inherit; }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: #005eb8; /* KUK Blue */
+            color: white;
+            padding: 5px 20px;
+            text-align: right;
+            font-size: 12px;
+        }
+
+        /* Header Section */
+        .header-container {
+            background-color: #fff;
+            padding: 15px 20px;
+            border-bottom: 4px solid #fdb913; /* Accent Yellow/Orange */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+        
+        .logo-img {
+            height: 80px;
+            margin-right: 15px;
+        }
+
+        .univ-title h1 {
+            margin: 0;
+            color: #004a99;
+            font-size: 26px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        .univ-title h2 {
+            margin: 5px 0;
+            font-size: 14px;
+            font-weight: normal;
+            color: #000;
+        }
+        .accreditation {
+            font-weight: bold;
+            color: #d32f2f;
+            font-size: 14px;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: #333;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .navbar a {
+            padding: 12px 20px;
+            display: block;
+            color: white;
+            font-weight: bold;
+            border-right: 1px solid #555;
+            font-size: 13px;
+        }
+        .navbar a:hover { background-color: #005eb8; }
+
+        /* Main Content Area */
+        .main-content {
+            max-width: 1000px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            min-height: 500px;
+        }
+
+        .page-heading {
+            background-color: #005eb8;
+            color: white;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+
+        /* Search Form Styling (To look like the entry page) */
+        .search-panel {
+            border: 1px solid #ddd;
+            padding: 20px;
+            background-color: #f9f9f9;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .form-group label {
+            width: 150px;
+            font-weight: bold;
+            text-align: right;
+            margin-right: 15px;
+        }
+        .form-control {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            width: 250px;
+        }
+        .btn-submit {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 3px;
+            margin-left: 165px;
+        }
+        .btn-submit:hover { background-color: #218838; }
+
+        /* RESULT CARD CSS (Integrated from your previous code) */
+        .result-card {
+            display: none; /* Hidden by default */
+            border: 1px solid #000;
+            padding: 20px;
+            margin-top: 30px;
+            background: #fff;
+        }
+        .rc-header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px; }
+        .rc-header h1 { color: #004a99; font-size: 22px; margin: 0; }
+        .student-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border: 1px solid #000; padding: 10px; margin-bottom: 20px; }
+        .info-row { display: flex; margin-bottom: 5px; }
+        .info-lbl { width: 120px; font-weight: bold; }
+        .info-val { font-weight: bold; text-transform: uppercase; }
+        
+        table.result-table { width: 100%; border-collapse: collapse; margin-bottom: 15px; font-size: 12px; }
+        table.result-table th, table.result-table td { border: 1px solid #000; padding: 6px; text-align: center; }
+        table.result-table th { background-color: #f2f2f2; }
+        .text-left { text-align: left; }
+        .grade-F { color: red; font-weight: bold; }
+        .result-P { color: green; font-weight: bold; }
+        .result-Re { color: red; font-weight: bold; }
+
+        /* Footer */
+        .footer {
+            background-color: #222;
+            color: #aaa;
+            padding: 15px;
+            text-align: center;
+            margin-top: 30px;
+            font-size: 11px;
+        }
+
+        @media print {
+            .top-bar, .navbar, .page-heading, .search-panel, .footer { display: none; }
+            .main-content { box-shadow: none; margin: 0; padding: 0; }
+            .result-card { display: block !important; border: none; }
+            body { background-color: white; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        Welcome to IUMS Portal | <a href="#">Login</a>
+    </div>
+
+    <div class="header-container">
+        <img src="https://upload.wikimedia.org/wikipedia/en/c/c5/Kurukshetra_University_Logo.svg" alt="KUK Logo" class="logo-img">
+        <div class="univ-title">
+            <h1>KURUKSHETRA UNIVERSITY, KURUKSHETRA</h1>
+            <h2>(Established by the State Legislature Act XII of 1956)</h2>
+            <div class="accreditation">('A++' Grade, NAAC Accredited)</div>
+        </div>
+    </div>
+
+    <div class="navbar">
+        <a href="#">Home</a>
+        <a href="#">IUMS Portal</a>
+        <a href="#">Exam Results</a>
+        <a href="#">Colleges</a>
+        <a href="#">Admissions</a>
+        <a href="#">Contact Us</a>
+    </div>
+
+    <div class="main-content">
+        <div class="page-heading">Student Result / Grade Card Report</div>
+
+        <div class="search-panel" id="searchPanel">
+            <div class="form-group">
+                <label>Exam Session:</label>
+                <select class="form-control">
+                    <option>Dec-2024</option>
+                    <option>May-2024</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Enter Roll No:</label>
+                <input type="text" class="form-control" value="2024117517">
+            </div>
+            <button class="btn-submit" onclick="showResult()">Show Result</button>
+        </div>
+
+        <div class="result-card" id="resultSection">
+            
+            <div class="rc-header">
+                <h1>Kurukshetra University, Kurukshetra</h1>
+                <h3>Result-cum-Grade Report Card</h3>
+                <p><strong>B.Tech. (Computer Engineering) (Semester-I) | Session: Dec-2024</strong></p>
+            </div>
+
+            <div class="student-grid">
+                <div>
+                    <div class="info-row"><span class="info-lbl">Name:</span><span class="info-val">ASHUTOSH</span></div>
+                    <div class="info-row"><span class="info-lbl">Father:</span><span class="info-val">ANIL KUMAR</span></div>
+                    <div class="info-row"><span class="info-lbl">Mother:</span><span class="info-val">KARAMJEET KAUR</span></div>
+                </div>
+                <div>
+                    <div class="info-row"><span class="info-lbl">Roll No:</span><span class="info-val">2024117517</span></div>
+                    <div class="info-row"><span class="info-lbl">Regn No:</span><span class="info-val">24-GENKL-155</span></div>
+                </div>
+            </div>
+
+            <table class="result-table">
+                <thead>
+                    <tr>
+                        <th>Code</th> <th class="text-left">Subject</th> <th>Cr</th> <th>Gr</th> <th>Pt</th> <th>Res</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>B24 BSC 101</td> <td class="text-left">Semiconductor Physics</td> <td>4.0</td> <td>B</td> <td>7.0</td> <td class="result-P">P</td></tr>
+                    <tr><td>B24 BSC 111</td> <td class="text-left">Semiconductor Physics Lab</td> <td>1.0</td> <td>C+</td> <td>6.0</td> <td class="result-P">P</td></tr>
+                    <tr><td>B24-BSC-107</td> <td class="text-left">Mathematics-I</td> <td>4.0</td> <td class="grade-F">F</td> <td>0.0</td> <td class="result-Re">Re</td></tr>
+                    <tr><td>B24-ESC-101</td> <td class="text-left">Programming for Problem Solving</td> <td>3.0</td> <td>B</td> <td>7.0</td> <td class="result-P">P</td></tr>
+                    <tr><td>B24-ESC-105</td> <td class="text-left">Prog. for Problem Solving Lab</td> <td>1.0</td> <td>A</td> <td>9.0</td> <td class="result-P">P</td></tr>
+                    <tr><td>B24-HSC-101</td> <td class="text-left">English for Technical Writing</td> <td>2.0</td> <td>C+</td> <td>12.0</td> <td class="result-P">P</td></tr>
+                    <tr><td>B24-VAC-102</td> <td class="text-left">IDEA Workshop</td> <td>1.0</td> <td>B</td> <td>7.0</td> <td class="result-P">P</td></tr>
+                </tbody>
+            </table>
+
+            <div style="border:1px solid #000; padding:10px; background:#f9f9f9;">
+                <strong>Status:</strong> <span style="color:red; font-weight:bold;">Re-appear in B24-BSC-107</span>
+            </div>
+            
+            <div style="margin-top:20px; display:flex; justify-content:space-between; font-weight:bold;">
+                <span>Dated: Oct 13, 2025</span>
+                <span>Controller of Examinations</span>
+            </div>
+            
+            <br>
+            <button onclick="window.print()" style="background:#004a99; color:white; border:none; padding:10px; cursor:pointer;">Print Report</button>
+            <button onclick="hideResult()" style="background:#555; color:white; border:none; padding:10px; cursor:pointer;">Back</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2025 Kurukshetra University, Kurukshetra. All Rights Reserved. <br>
+        Developed & Maintained by IUMS Cell.
+    </div>
+
+    <script>
+        function showResult() {
+            document.getElementById('searchPanel').style.display = 'none';
+            document.getElementById('resultSection').style.display = 'block';
+        }
+        function hideResult() {
+            document.getElementById('searchPanel').style.display = 'block';
+            document.getElementById('resultSection').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
